@@ -1,0 +1,17 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace JwtAuthentication.Server.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize]
+    public class CustomersController : ControllerBase
+    {
+        [HttpGet, Authorize(Roles = "Manager")]
+        public IEnumerable<string> Get()
+        {
+            return new string[] { "Arsh", "Maan","Zoya","Nitin","Vishal" };
+        }
+    }
+}
